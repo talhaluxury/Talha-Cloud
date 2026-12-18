@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Talha Cloud</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_backup">Backup</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="save_failed">Could not save your change. Please try again.</string>
+    <string name="connect_google_drive">Connect Google Drive</string>
+    <string name="cd_logo">Talha Cloud logo</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_storage_ring">Google Drive storage</string>
+
+    <!-- Categories -->
+    <string name="category_photos_title">Photos</string>
+    <string name="category_photos_desc">Back up your photos</string>
+    <string name="category_videos_title">Videos</string>
+    <string name="category_videos_desc">Back up your videos</string>
+    <string name="category_documents_title">Documents</string>
+    <string name="category_documents_desc">Back up your documents</string>
+    <string name="category_contacts_title">Contacts</string>
+    <string name="category_contacts_desc">Back up your contacts</string>
+    <string name="category_downloads_title">Downloads</string>
+    <string name="category_downloads_desc">Back up your downloads</string>
+    <string name="category_folders_title">Selected folders</string>
+    <string name="category_folders_desc">Back up custom folders</string>
+
+    <!-- Home -->
+    <string name="home_greeting_prefix">Welcome to\u0020</string>
+    <string name="home_greeting_brand">Talha Cloud</string>
+    <string name="home_welcome">Your files, safe in your own cloud.</string>
+    <string name="home_tagline">Your Personal Cloud. Your Data. Anywhere.</string>
+    <string name="storage_not_connected">Not connected</string>
+    <string name="storage_connect_hint">Connect Google Drive to view storage.</string>
+    <string name="storage_used">Used</string>
+    <string name="storage_total">Available</string>
+    <string name="storage_capacity">Total</string>
+    <string name="storage_unlimited">Unlimited</string>
+    <string name="storage_loading">Loading…</string>
+    <string name="storage_unavailable_title">Storage unavailable</string>
+    <string name="storage_unavailable_reason">Google did not return storage information.</string>
+    <string name="storage_unavailable_auth">Authorize Google Drive again to see storage.</string>
+    <string name="storage_unlimited_note">Your plan has no storage limit.</string>
+    <string name="storage_percent_used">%1$d%% used</string>
+    <string name="drive_status_title">Google Drive</string>
+    <string name="drive_status_connected">Connected</string>
+    <string name="storage_placeholder">—</string>
+    <string name="backup_status_title">Backup status</string>
+    <string name="status_label">Status</string>
+    <string name="status_not_connected">Not connected</string>
+    <string name="last_backup_label">Last backup</string>
+    <string name="no_backup_yet">No backup yet.</string>
+    <string name="open_backup">Open Backup</string>
+    <string name="quick_access">Quick access</string>
+    <string name="recent_activity">Recent activity</string>
+    <string name="recent_activity_empty">Your backup activity will appear here</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_header">Select What to Backup</string>
+    <string name="backup_subtitle">Choose the data you want to save in the cloud</string>
+    <string name="backup_category_status_none">Not backed up yet</string>
+    <string name="backup_category_status_last">Last backup: %1$s</string>
+    <string name="backup_auto_title">Automatic backup</string>
+    <string name="backup_auto_desc">Backup in background</string>
+    <string name="start_backup">Start Backup</string>
+    <string name="backup_engine_unavailable">Backup engine will be available in a future update.</string>
+    <string name="backup_auto_saved">Preference saved. Automatic backup will start once the backup engine is available.</string>
+
+    <string name="backup_mode_title">Backup mode</string>
+    <string name="backup_mode_manual_desc">Manual: backups only run when you tap Start Backup</string>
+    <string name="backup_mode_auto_desc">Automatic: scheduling arrives with the backup engine</string>
+    <string name="backup_progress_title">Backup progress</string>
+    <string name="backup_progress_idle">No backup is running.</string>
+    <string name="backup_progress_running">Backing up… %1$d%%</string>
+    <string name="backup_auto_off_note">Automatic backup is off</string>
+
+    <!-- Files -->
+    <string name="files_title">Files</string>
+    <string name="files_search_hint">Search in cloud files…</string>
+    <string name="files_all">All</string>
+    <string name="files_empty_title">No cloud files yet.</string>
+    <string name="files_empty_desc">Your files will appear here after you back up data.</string>
+
+    <string name="files_status_not_connected">Google Drive not connected</string>
+    <string name="files_status_connected">Google Drive connected</string>
+    <string name="files_no_matches">No files match your search.</string>
+    <string name="cd_file_type">File type</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_account">ACCOUNT</string>
+    <string name="google_account">Google account</string>
+    <string name="section_backup">BACKUP</string>
+    <string name="settings_auto_backup">Automatic backup</string>
+    <string name="settings_auto_backup_desc">Scheduling will be available in a future update</string>
+    <string name="settings_backup_mode">Backup mode</string>
+    <string name="mode_manual">Manual</string>
+    <string name="mode_automatic">Automatic</string>
+    <string name="settings_wifi_only">Wi-Fi only</string>
+    <string name="settings_wifi_only_desc">Used by future automatic backup</string>
+    <string name="section_security">SECURITY</string>
+    <string name="settings_encryption">Encryption</string>
+    <string name="settings_recovery_key">Recovery key</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="section_app">APP</string>
+    <string name="settings_dark_theme">Dark theme</string>
+    <string name="settings_dark_theme_desc">Always on</string>
+    <string name="settings_app_version">App version</string>
+    <string name="settings_about">About Talha Cloud</string>
+    <string name="about_body">Talha Cloud is a personal cloud backup app. You can connect your Google Drive account now. The backup engine, restore and encryption are being built in stages and are not available yet.</string>
+    <string name="close">Close</string>
+    <!-- Google Drive (Part 3) -->
+    <string name="drive_connecting">Connecting…</string>
+    <string name="drive_status_needs_auth">Authorization needed</string>
+    <string name="drive_status_unverified">Could not verify</string>
+    <string name="drive_account_unavailable">Google account connected (email not provided by Google)</string>
+    <string name="drive_reauthorize">Authorize again</string>
+    <string name="drive_retry">Retry</string>
+    <string name="drive_disconnect">Disconnect</string>
+    <string name="drive_folder_label">Backup folder</string>
+    <string name="drive_folder_ready">“%1$s” is ready in your Drive</string>
+    <string name="drive_folder_missing">Not created yet</string>
+    <string name="drive_folder_not_connected">Connect Google Drive to set up the backup folder</string>
+    <string name="drive_disconnect_title">Disconnect Google Drive?</string>
+    <string name="drive_disconnect_body">Talha Cloud will stop using your Google account and forget the account and folder saved on this phone. Your backup files in Google Drive are NOT deleted.</string>
+    <string name="drive_disconnect_confirm">Disconnect</string>
+    <string name="cancel">Cancel</string>
+    <string name="drive_settings_hint_connect">Sign in with Google to choose where backups will be stored. Talha Cloud can only see files and folders it creates.</string>
+
+    <string name="drive_msg_connected">Google Drive connected.</string>
+    <string name="drive_msg_connected_no_folder">Connected, but the backup folder could not be set up: %1$s</string>
+    <string name="drive_msg_cancelled">Authorization cancelled. Google Drive was not connected.</string>
+    <string name="drive_msg_denied">Permission was not granted, so Google Drive was not connected.</string>
+    <string name="drive_msg_disconnected">Disconnected. Your backups in Google Drive were not deleted.</string>
+    <string name="drive_msg_disconnected_local">Disconnected on this phone. Google could not be reached to revoke access (you can remove it at myaccount.google.com/permissions). Your backups in Google Drive were not deleted.</string>
+
+    <string name="drive_err_network">No internet connection. Check your connection and try again.</string>
+    <string name="drive_err_config">Google rejected this app’s setup (OAuth client mismatch). Check the package name and SHA-1 in Google Cloud. See docs/GOOGLE_DRIVE_SETUP.md.</string>
+    <string name="drive_err_auth_expired">Google authorization expired. Please authorize again.</string>
+    <string name="drive_err_api_disabled">The Google Drive API is not enabled for the Google Cloud project. See docs/GOOGLE_DRIVE_SETUP.md.</string>
+    <string name="drive_err_permission">Google did not allow this request with the permission that was granted.</string>
+    <string name="drive_err_rate_limited">Google is limiting requests right now. Try again in a few minutes.</string>
+    <string name="drive_err_service">Google Drive is temporarily unavailable. Try again later.</string>
+    <string name="drive_err_unknown">Something went wrong while talking to Google. Please try again.</string>
+</resources>

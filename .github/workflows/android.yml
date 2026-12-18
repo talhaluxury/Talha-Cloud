@@ -1,0 +1,66 @@
+name: Android CI
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      TALHA_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      TALHA_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      TALHA_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Restore signing keystore (only if secrets exist)
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$TALHA_KEYSTORE_PASSWORD" ] && [ -n "$TALHA_KEY_ALIAS" ] && [ -n "$TALHA_KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/talha-signing.jks"
+            chmod 600 "$RUNNER_TEMP/talha-signing.jks"
+            echo "TALHA_KEYSTORE_PATH=$RUNNER_TEMP/talha-signing.jks" >> "$GITHUB_ENV"
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Signing secrets not set. Building with the temporary default debug key (SHA-1 will change between runs)."
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Unit tests and debug APK
+        run: gradle :app:testDebugUnitTest :app:assembleDebug
+
+      - name: Release APK (signed builds only)
+        if: env.SIGNED == 'true'
+        run: gradle :app:assembleRelease
+
+      - name: Show certificate fingerprints (public values only)
+        if: env.SIGNED == 'true'
+        env:
+          STOREPASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          keytool -list -v -keystore "$TALHA_KEYSTORE_PATH" -alias "$TALHA_KEY_ALIAS" -storepass:env STOREPASS \
+            | grep -E "SHA1:|SHA256:|Owner:|Valid from"
+
+      - name: Delete keystore from runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/talha-signing.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: talha-cloud-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        if: env.SIGNED == 'true'
+        with:
+          name: talha-cloud-release-apk
+          path: app/build/outputs/apk/release/*.apk
