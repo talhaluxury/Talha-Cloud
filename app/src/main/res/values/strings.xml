@@ -71,12 +71,11 @@
     <string name="backup_auto_title">Automatic backup</string>
     <string name="backup_auto_desc">Backup in background</string>
     <string name="start_backup">Start Backup</string>
-    <string name="backup_engine_unavailable">Backup engine will be available in a future update.</string>
-    <string name="backup_auto_saved">Preference saved. Automatic backup will start once the backup engine is available.</string>
+    <string name="backup_auto_saved">Preference saved. Scheduled automatic backup is not available yet; use Backup to run one now.</string>
 
     <string name="backup_mode_title">Backup mode</string>
     <string name="backup_mode_manual_desc">Manual: backups only run when you tap Start Backup</string>
-    <string name="backup_mode_auto_desc">Automatic: scheduling arrives with the backup engine</string>
+    <string name="backup_mode_auto_desc">Automatic: scheduling is not available yet, backups run when you start them</string>
     <string name="backup_progress_title">Backup progress</string>
     <string name="backup_progress_idle">No backup is running.</string>
     <string name="backup_progress_running">Backing up… %1$d%%</string>
@@ -105,7 +104,7 @@
     <string name="mode_manual">Manual</string>
     <string name="mode_automatic">Automatic</string>
     <string name="settings_wifi_only">Wi-Fi only</string>
-    <string name="settings_wifi_only_desc">Used by future automatic backup</string>
+    <string name="settings_wifi_only_desc">Backups will not start on mobile data</string>
     <string name="section_security">SECURITY</string>
     <string name="settings_encryption">Encryption</string>
     <string name="settings_recovery_key">Recovery key</string>
@@ -115,7 +114,7 @@
     <string name="settings_dark_theme_desc">Always on</string>
     <string name="settings_app_version">App version</string>
     <string name="settings_about">About Talha Cloud</string>
-    <string name="about_body">Talha Cloud is a personal cloud backup app. You can connect your Google Drive account now. The backup engine, restore and encryption are being built in stages and are not available yet.</string>
+    <string name="about_body">Talha Cloud is a personal cloud backup app. You can connect your Google Drive account now. You can back up your photos, videos, documents, contacts, downloads and chosen folders to your own Google Drive. Scheduled backup, restore and encryption are not available yet.</string>
     <string name="close">Close</string>
     <!-- Google Drive (Part 3) -->
     <string name="drive_connecting">Connecting…</string>

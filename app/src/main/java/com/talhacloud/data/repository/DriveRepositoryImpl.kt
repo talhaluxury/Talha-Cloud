@@ -5,6 +5,8 @@ import com.talhacloud.data.remote.DriveAboutInfo
 import com.talhacloud.data.remote.DriveException
 import com.talhacloud.data.remote.DriveRemoteDataSource
 import com.talhacloud.data.remote.DriveSessionStore
+import com.talhacloud.data.remote.DriveTokenProvider
+import com.talhacloud.data.remote.TokenResult
 import com.talhacloud.data.remote.GoogleAuthorizer
 import com.talhacloud.data.remote.StoredDriveSession
 import com.talhacloud.domain.model.AuthorizationOutcome
@@ -38,7 +40,7 @@ class DriveRepositoryImpl @Inject constructor(
     private val authorizer: GoogleAuthorizer,
     private val remote: DriveRemoteDataSource,
     private val store: DriveSessionStore,
-) : DriveRepository {
+) : DriveRepository, DriveTokenProvider {
 
     private val _connectionState = MutableStateFlow<DriveConnectionState>(DriveConnectionState.NotConnected)
     private val _storageState = MutableStateFlow<DriveStorageState>(DriveStorageState.NotConnected)
@@ -206,6 +208,23 @@ class DriveRepositoryImpl @Inject constructor(
     private fun markUnverified(saved: StoredDriveSession, error: DriveError) {
         _connectionState.value = DriveConnectionState.Unverified(saved.account, saved.folder, error)
         _storageState.value = DriveStorageState.Unavailable(error)
+    }
+
+    /** Used by the backup engine. Returns the in-memory token, or asks Google (no UI) for a fresh one. */
+    override suspend fun currentToken(): TokenResult {
+        accessToken?.let { return TokenResult.Ok(it) }
+        return when (val step = authorizer.authorize()) {
+            is AuthorizerStep.Token -> {
+                accessToken = step.value
+                TokenResult.Ok(step.value)
+            }
+            is AuthorizerStep.Failed -> TokenResult.Failed(step.error)
+            else -> TokenResult.NeedsConsent
+        }
+    }
+
+    override fun invalidateToken() {
+        accessToken = null
     }
 
     override suspend fun disconnect(): DisconnectResult = mutex.withLock {

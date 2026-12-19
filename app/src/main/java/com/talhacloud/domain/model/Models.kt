@@ -60,8 +60,3 @@ data class BackupCategoryInfo(
     val enabled: Boolean,
     val lastBackupAt: Long?,
 )
-
-/** Result of asking the (future) backup engine to start. Part 4 adds Started / Failed variants. */
-sealed interface StartBackupResult {
-    data object EngineUnavailable : StartBackupResult
-}

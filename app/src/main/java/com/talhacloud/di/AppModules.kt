@@ -9,6 +9,10 @@ import androidx.room.Room
 import com.talhacloud.core.common.ApplicationScope
 import com.talhacloud.core.database.TalhaDatabase
 import com.talhacloud.core.database.dao.BackupCategoryDao
+import com.talhacloud.core.database.dao.BackupFileDao
+import com.talhacloud.core.database.dao.BackupHistoryDao
+import com.talhacloud.core.database.dao.BackupJobDao
+import com.talhacloud.core.database.dao.BackupSourceDao
 import com.talhacloud.core.database.dao.BackupRecordDao
 import com.talhacloud.data.remote.DataStoreDriveSessionStore
 import com.talhacloud.data.remote.DriveApiClient
@@ -50,13 +54,27 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): TalhaDatabase =
-        Room.databaseBuilder(context, TalhaDatabase::class.java, TalhaDatabase.NAME).build()
+        Room.databaseBuilder(context, TalhaDatabase::class.java, TalhaDatabase.NAME)
+            .addMigrations(TalhaDatabase.MIGRATION_1_2)
+            .build()
 
     @Provides
     fun provideBackupRecordDao(db: TalhaDatabase): BackupRecordDao = db.backupRecordDao()
 
     @Provides
     fun provideBackupCategoryDao(db: TalhaDatabase): BackupCategoryDao = db.backupCategoryDao()
+
+    @Provides
+    fun provideBackupFileDao(db: TalhaDatabase): BackupFileDao = db.backupFileDao()
+
+    @Provides
+    fun provideBackupJobDao(db: TalhaDatabase): BackupJobDao = db.backupJobDao()
+
+    @Provides
+    fun provideBackupHistoryDao(db: TalhaDatabase): BackupHistoryDao = db.backupHistoryDao()
+
+    @Provides
+    fun provideBackupSourceDao(db: TalhaDatabase): BackupSourceDao = db.backupSourceDao()
 }
 
 @Module

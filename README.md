@@ -1,8 +1,8 @@
 # Talha Cloud
 
-Personal cloud backup app for Android (Kotlin, Jetpack Compose, Material 3). Google Drive is the storage backend (connection added in Part 3, backup engine in Part 4).
+Personal cloud backup app for Android (Kotlin, Jetpack Compose, Material 3). Google Drive is the storage backend (connection added in Part 4, backup engine in Part 4).
 
-**Status: Part 3 of 8 — Google Drive authorization (on top of Parts 1-2).** You can connect your own Google Drive; the app creates a visible "Talha Cloud Backups" folder. There is still **no backup engine, no restore and no encryption**; the UI says so honestly and nothing is faked.
+**Status: Part 4 of 8 — Google Drive authorization (on top of Parts 1-2).** You can connect your own Google Drive; the app creates a visible "Talha Cloud Backups" folder. There is still **no backup engine, no restore and no encryption**; the UI says so honestly and nothing is faked.
 
 **Before Drive can connect you must finish the one-time Google Cloud setup: see `docs/GOOGLE_DRIVE_SETUP.md`.**
 
@@ -28,13 +28,13 @@ See `docs/ARCHITECTURE.md` for structure and the Part 2–8 extension points.
 
 ## Part 2 changes (UI only)
 - Palette aligned to the Part 2 spec; new `Spacing`, `TalhaShapes`, `Motion` (appear + press feedback), `SecondaryButton`, `StatusPill` in `core/designsystem`.
-- Home: Drive status pill, used/available labels, `StorageInfo?` state (null until Part 3 so no fake values), animated ring.
+- Home: Drive status pill, used/available labels, `StorageInfo?` state (null until Part 4 so no fake values), animated ring.
 - Backup: manual-mode card, idle progress card (`BackupProgressUi`), animated category selection.
-- Files: connection status, file rows with type icons, category + search filtering (list stays empty until Part 3).
+- Files: connection status, file rows with type icons, category + search filtering (list stays empty until Part 4).
 - Settings: "Coming soon" pills for Encryption and Recovery key.
 - Navigation: fade + slide transitions.
 
-## Part 3 changes (Google Drive)
+## Part 4 changes (Google Drive)
 - `data/remote`: Identity Services `AuthorizationClient` wrapper, Drive v3 client (HttpURLConnection), find-or-create folder logic, DataStore session store (email + folder id only).
 - `domain`: `DriveRepository`, Drive models/errors, use cases. Access tokens live in memory only; never logged, never in Room/DataStore.
 - UI: Home (real status + quota), Settings (connect / account / folder / disconnect), Files (folder status).

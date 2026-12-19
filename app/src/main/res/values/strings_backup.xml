@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_all_enabled">Back up all enabled</string>
+    <string name="backup_now">Backup</string>
+    <string name="backup_choose">Select files</string>
+    <string name="backup_history_button">History</string>
+    <string name="backup_failed_button">Failed (%1$d)</string>
+    <string name="backup_drive_needed">Connect Google Drive in Settings before backing up.</string>
+    <string name="backup_details">Details</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry_failed">Retry failed</string>
+    <string name="action_back">Back</string>
+
+    <string name="status_disabled">Off</string>
+    <string name="status_backing_up">Backing up</string>
+    <string name="status_up_to_date">Up to date</string>
+    <string name="status_waiting">%1$d waiting</string>
+    <string name="status_failed">%1$d failed</string>
+    <string name="status_need_source">Choose files or folders</string>
+    <string name="status_no_files">Nothing found yet</string>
+    <string name="category_files_summary">%1$d files · %2$s</string>
+    <string name="category_contacts_summary">%1$d contacts · %2$s</string>
+
+    <string name="job_state_scanning">Scanning…</string>
+    <string name="job_state_running">Backing up</string>
+    <string name="job_state_paused">Paused</string>
+    <string name="job_state_completed">Backup complete</string>
+    <string name="job_state_completed_errors">Finished with errors</string>
+    <string name="job_state_cancelled">Cancelled</string>
+    <string name="job_state_failed">Backup stopped</string>
+    <string name="job_state_idle">No backup running</string>
+    <string name="phase_scanning">Scanning files</string>
+    <string name="phase_checking">Checking for changes</string>
+    <string name="phase_uploading">Uploading</string>
+    <string name="phase_retrying">Retrying after an error</string>
+
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_files">Files: %1$d of %2$d</string>
+    <string name="progress_bytes">Data: %1$s of %2$s</string>
+    <string name="progress_current_file">File: %1$s</string>
+    <string name="progress_current_category">Category: %1$s</string>
+    <string name="progress_uploaded">Uploaded: %1$d</string>
+    <string name="progress_skipped">Skipped (unchanged or duplicate): %1$d</string>
+    <string name="progress_failed">Failed: %1$d</string>
+    <string name="progress_remaining">Remaining: %1$d</string>
+    <string name="progress_screen_title">Backup progress</string>
+
+    <string name="files_select_title">Select files</string>
+    <string name="files_select_all">Select all</string>
+    <string name="files_select_none">Select none</string>
+    <string name="files_add_files">Add files</string>
+    <string name="files_add_folder">Add folder</string>
+    <string name="files_sources_title">Chosen files and folders</string>
+    <string name="files_remove_source">Remove</string>
+    <string name="files_none_found">No files found. Pick files or folders above, or grant access and try again.</string>
+    <string name="files_selected_summary">%1$d of %2$d selected</string>
+    <string name="files_backup_selected">Back up this category</string>
+    <string name="files_downloads_hint">Android 11 and newer does not allow choosing the whole Downloads folder. Pick individual files or a sub-folder.</string>
+    <string name="file_status_backed_up">Backed up</string>
+    <string name="file_status_waiting">Waiting</string>
+    <string name="file_status_failed">Failed</string>
+    <string name="file_status_duplicate">Same content already in Drive</string>
+
+    <string name="history_title">Backup history</string>
+    <string name="history_jobs_title">Recent backups</string>
+    <string name="history_activity_title">Activity</string>
+    <string name="history_empty">No backups yet.</string>
+    <string name="history_job_summary">%1$d uploaded · %2$d skipped · %3$d failed</string>
+    <string name="failed_title">Failed backups</string>
+    <string name="failed_empty">No failed files.</string>
+
+    <string name="msg_permission_denied">Permission was not granted, so nothing was backed up for that category.</string>
+    <string name="msg_contacts_permission_denied">Contacts permission was not granted. Contacts backup stays off.</string>
+    <string name="msg_not_connected">Google Drive is not connected.</string>
+    <string name="msg_no_internet">No internet connection.</string>
+    <string name="msg_wifi_only">Wi-Fi only is on. Connect to Wi-Fi or turn it off in Settings.</string>
+    <string name="msg_already_running">A backup is already running.</string>
+    <string name="msg_nothing_selected">Turn on at least one category first.</string>
+    <string name="msg_started">Backup started.</string>
+    <string name="msg_source_failed">Could not keep access to that selection. Please pick it again.</string>
+
+    <string name="err_not_connected">Google Drive is not connected.</string>
+    <string name="err_no_internet">No internet connection. Connect and tap Retry failed.</string>
+    <string name="err_wifi_only">Wi-Fi only is on.</string>
+    <string name="err_quota">Your Google Drive storage is full. Free up space or upgrade, then retry.</string>
+    <string name="err_permission">Permission denied for this file or category.</string>
+    <string name="err_file_unavailable">The file was deleted, moved or is unavailable.</string>
+    <string name="err_auth">Google sign-in expired. Authorize again in Settings, then retry.</string>
+    <string name="err_interrupted">The upload was interrupted. Retry to continue.</string>
+    <string name="err_server">Google Drive had a temporary problem. Retry in a moment.</string>
+    <string name="err_storage">Not enough free space on this phone to prepare the backup.</string>
+    <string name="err_unknown">Something went wrong with this file.</string>
+</resources>

@@ -26,7 +26,13 @@ import androidx.compose.ui.unit.dp
 import com.talhacloud.core.designsystem.Coral
 import com.talhacloud.core.designsystem.NavBarSurface
 import com.talhacloud.core.designsystem.TextSecondary
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.talhacloud.feature.backup.BackupHistoryRoute
+import com.talhacloud.feature.backup.BackupProgressRoute
 import com.talhacloud.feature.backup.BackupRoute
+import com.talhacloud.feature.backup.FailedBackupsRoute
+import com.talhacloud.feature.backup.FileSelectionRoute
 import com.talhacloud.feature.dashboard.DashboardRoute
 import com.talhacloud.feature.files.FilesRoute
 import com.talhacloud.feature.settings.SettingsRoute
@@ -58,7 +64,21 @@ fun TalhaNavHost(navController: NavHostController, modifier: Modifier = Modifier
                 onNavigateToSettings = { navController.navigateToTopLevel(TopLevelDestination.Settings) },
             )
         }
-        composable(TopLevelDestination.Backup.route) { BackupRoute() }
+        composable(TopLevelDestination.Backup.route) {
+            BackupRoute(
+                onOpenFiles = { navController.navigate(BackupRoutes.files(it.name)) },
+                onOpenProgress = { navController.navigate(BackupRoutes.PROGRESS) },
+                onOpenHistory = { navController.navigate(BackupRoutes.HISTORY) },
+                onOpenFailed = { navController.navigate(BackupRoutes.FAILED) },
+            )
+        }
+        composable(
+            BackupRoutes.FILES_PATTERN,
+            arguments = listOf(navArgument("category") { type = NavType.StringType }),
+        ) { FileSelectionRoute(onBack = { navController.popBackStack() }) }
+        composable(BackupRoutes.PROGRESS) { BackupProgressRoute(onBack = { navController.popBackStack() }) }
+        composable(BackupRoutes.HISTORY) { BackupHistoryRoute(onBack = { navController.popBackStack() }) }
+        composable(BackupRoutes.FAILED) { FailedBackupsRoute(onBack = { navController.popBackStack() }) }
         composable(TopLevelDestination.Files.route) { FilesRoute() }
         composable(TopLevelDestination.Settings.route) { SettingsRoute() }
     }
@@ -76,7 +96,7 @@ fun TalhaBottomBar(
         contentColor = TextSecondary,
     ) {
         topLevelDestinations.forEach { destination ->
-            val selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true
+            val selected = currentDestination?.hierarchy?.any { it.route == destination.route || it.route?.startsWith(destination.route + "/") == true } == true
             NavigationBarItem(
                 selected = selected,
                 onClick = { onSelect(destination) },

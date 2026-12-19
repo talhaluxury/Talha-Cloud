@@ -28,3 +28,12 @@ val topLevelDestinations: List<TopLevelDestination> = listOf(
     TopLevelDestination.Files,
     TopLevelDestination.Settings,
 )
+
+/** Sub-screens of Backup. Their routes start with "backup/" so the Backup tab stays highlighted. */
+object BackupRoutes {
+    const val FILES_PATTERN = "backup/files/{category}"
+    const val PROGRESS = "backup/progress"
+    const val HISTORY = "backup/history"
+    const val FAILED = "backup/failed"
+    fun files(category: String) = "backup/files/$category"
+}

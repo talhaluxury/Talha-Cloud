@@ -8,7 +8,6 @@ import com.talhacloud.domain.model.ConsentResponse
 import com.talhacloud.domain.model.DisconnectResult
 import com.talhacloud.domain.model.DriveConnectionState
 import com.talhacloud.domain.model.DriveStorageState
-import com.talhacloud.domain.model.StartBackupResult
 import com.talhacloud.domain.model.UserSettings
 import com.talhacloud.domain.repository.BackupCategoryRepository
 import com.talhacloud.domain.repository.BackupRecordRepository
@@ -59,14 +58,6 @@ class SetWifiOnlyUseCase @Inject constructor(private val repository: SettingsRep
 
 class ObserveRecentActivityUseCase @Inject constructor(private val repository: BackupRecordRepository) {
     operator fun invoke(limit: Int = 5): Flow<List<BackupRecord>> = repository.observeRecent(limit)
-}
-
-/**
- * Extension point for Part 4. Part 1 has no backup engine, so this honestly reports that
- * and never touches any files.
- */
-class StartBackupUseCase @Inject constructor() {
-    operator fun invoke(): StartBackupResult = StartBackupResult.EngineUnavailable
 }
 
 class ObserveDriveConnectionUseCase @Inject constructor(private val repository: DriveRepository) {
