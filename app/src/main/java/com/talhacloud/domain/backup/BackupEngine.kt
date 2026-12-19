@@ -1,6 +1,7 @@
 package com.talhacloud.domain.backup
 
 import com.talhacloud.core.common.ApplicationScope
+import com.talhacloud.core.common.IoDispatcher
 import com.talhacloud.domain.model.BackupCategoryType
 import com.talhacloud.domain.model.DriveConnectionState
 import com.talhacloud.domain.repository.BackupCategoryRepository
@@ -13,7 +14,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
@@ -44,6 +45,7 @@ class BackupEngine @Inject constructor(
     private val driveRepository: DriveRepository,
     private val connectivity: ConnectivityChecker,
     private val clock: BackupClock,
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     @ApplicationScope private val scope: CoroutineScope,
 ) : BackupController {
 
@@ -260,7 +262,7 @@ class BackupEngine @Inject constructor(
     private suspend fun hashFile(file: TrackedFile): HashResult {
         val coroutineJob = currentCoroutineContext()[Job]
         try {
-            return withContext(Dispatchers.IO) {
+            return withContext(ioDispatcher) {
                 source.open(file.uri).use { input -> Sha256.digest(input) { coroutineJob?.ensureActive() } }
             }
         } catch (e: FileNotFoundException) {

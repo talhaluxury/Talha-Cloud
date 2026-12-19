@@ -16,6 +16,7 @@ import com.talhacloud.domain.model.DriveAccount
 import com.talhacloud.domain.model.DriveFolder
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
@@ -39,7 +40,8 @@ class BackupEngineTest {
         }
         val categories = FakeBackupCategoryRepository()
         val engine = BackupEngine(
-            source, store, uploader, categories, FakeSettingsRepository(settings), drive, connectivity, FakeClock(), scope.backgroundScope,
+            source, store, uploader, categories, FakeSettingsRepository(settings), drive, connectivity, FakeClock(),
+            StandardTestDispatcher(scope.testScheduler), scope.backgroundScope,
         )
     }
 
