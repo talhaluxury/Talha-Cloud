@@ -15,6 +15,8 @@ import com.talhacloud.testutil.FakeSettingsRepository
 import com.talhacloud.domain.model.DriveAccount
 import com.talhacloud.domain.model.DriveFolder
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -31,6 +33,9 @@ class BackupEngineTest {
     private val docs = BackupCategoryType.DOCUMENTS
 
     private class Rig(scope: TestScope, settings: UserSettings = UserSettings()) {
+        // A normal (foreground) scope on the test scheduler: advanceUntilIdle() does not drive backgroundScope jobs.
+        private val dispatcher = StandardTestDispatcher(scope.testScheduler)
+        private val appScope = CoroutineScope(SupervisorJob() + dispatcher)
         val source = FakeFileSource()
         val store = FakeFileStore()
         val uploader = FakeUploader()
@@ -41,7 +46,7 @@ class BackupEngineTest {
         val categories = FakeBackupCategoryRepository()
         val engine = BackupEngine(
             source, store, uploader, categories, FakeSettingsRepository(settings), drive, connectivity, FakeClock(),
-            StandardTestDispatcher(scope.testScheduler), scope.backgroundScope,
+            dispatcher, appScope,
         )
     }
 
