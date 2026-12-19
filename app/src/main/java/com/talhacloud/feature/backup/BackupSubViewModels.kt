@@ -43,7 +43,7 @@ class FileSelectionViewModel @Inject constructor(
     private val controller: BackupController,
 ) : ViewModel() {
 
-    val category: BackupCategoryType = BackupCategoryType.fromName(savedStateHandle.get<String>("category")) ?: BackupCategoryType.PHOTOS
+    val category: BackupCategoryType = savedStateHandle.get<String>("category")?.let { BackupCategoryType.fromName(it) } ?: BackupCategoryType.PHOTOS
     private val extra = MutableStateFlow(Pair<BackupMessage?, Boolean>(null, false))
 
     val uiState: StateFlow<FileSelectionUiState> = combine(

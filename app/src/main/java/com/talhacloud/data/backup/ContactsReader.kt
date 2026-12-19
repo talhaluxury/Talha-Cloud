@@ -2,6 +2,13 @@ package com.talhacloud.data.backup
 
 import android.content.ContentResolver
 import android.provider.ContactsContract
+import android.provider.ContactsContract.CommonDataKinds.Email
+import android.provider.ContactsContract.CommonDataKinds.Event
+import android.provider.ContactsContract.CommonDataKinds.Note
+import android.provider.ContactsContract.CommonDataKinds.Organization
+import android.provider.ContactsContract.CommonDataKinds.Phone
+import android.provider.ContactsContract.CommonDataKinds.StructuredName
+import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
 import com.talhacloud.domain.backup.ContactData
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -46,11 +53,10 @@ class ContactsReader @Inject constructor() {
             ContactsContract.Data.DATA5,
             ContactsContract.Data.DATA6,
         )
-        val kinds = ContactsContract.CommonDataKinds
         val mimeTypes = arrayOf(
-            kinds.StructuredName.CONTENT_ITEM_TYPE, kinds.Phone.CONTENT_ITEM_TYPE, kinds.Email.CONTENT_ITEM_TYPE,
-            kinds.Organization.CONTENT_ITEM_TYPE, kinds.StructuredPostal.CONTENT_ITEM_TYPE,
-            kinds.Note.CONTENT_ITEM_TYPE, kinds.Event.CONTENT_ITEM_TYPE,
+            StructuredName.CONTENT_ITEM_TYPE, Phone.CONTENT_ITEM_TYPE, Email.CONTENT_ITEM_TYPE,
+            Organization.CONTENT_ITEM_TYPE, StructuredPostal.CONTENT_ITEM_TYPE,
+            Note.CONTENT_ITEM_TYPE, Event.CONTENT_ITEM_TYPE,
         )
         val selection = mimeTypes.joinToString(prefix = "${ContactsContract.Data.MIMETYPE} IN (", postfix = ")", separator = ",") { "?" }
         val byId = LinkedHashMap<Long, Builder>()
@@ -61,24 +67,24 @@ class ContactsReader @Inject constructor() {
                 if (b.displayName.isBlank()) b.displayName = c.getString(1).orEmpty()
                 val data1 = c.getString(3)
                 when (c.getString(2)) {
-                    kinds.StructuredName.CONTENT_ITEM_TYPE -> {
+                    StructuredName.CONTENT_ITEM_TYPE -> {
                         b.given = c.getString(4); b.family = c.getString(5)
                         b.prefix = c.getString(6); b.middle = c.getString(7); b.suffix = c.getString(8)
                     }
-                    kinds.Phone.CONTENT_ITEM_TYPE -> if (!data1.isNullOrBlank()) {
+                    Phone.CONTENT_ITEM_TYPE -> if (!data1.isNullOrBlank()) {
                         val type = when (c.getInt(4)) {
-                            kinds.Phone.TYPE_MOBILE -> "CELL"
-                            kinds.Phone.TYPE_HOME -> "HOME"
-                            kinds.Phone.TYPE_WORK -> "WORK"
+                            Phone.TYPE_MOBILE -> "CELL"
+                            Phone.TYPE_HOME -> "HOME"
+                            Phone.TYPE_WORK -> "WORK"
                             else -> "VOICE"
                         }
                         b.phones += data1 to type
                     }
-                    kinds.Email.CONTENT_ITEM_TYPE -> if (!data1.isNullOrBlank()) b.emails += data1
-                    kinds.Organization.CONTENT_ITEM_TYPE -> { b.org = data1; b.title = c.getString(6) }
-                    kinds.StructuredPostal.CONTENT_ITEM_TYPE -> if (!data1.isNullOrBlank()) b.addresses += data1
-                    kinds.Note.CONTENT_ITEM_TYPE -> b.note = data1
-                    kinds.Event.CONTENT_ITEM_TYPE -> if (c.getInt(4) == kinds.Event.TYPE_BIRTHDAY) b.birthday = data1
+                    Email.CONTENT_ITEM_TYPE -> if (!data1.isNullOrBlank()) b.emails += data1
+                    Organization.CONTENT_ITEM_TYPE -> { b.org = data1; b.title = c.getString(6) }
+                    StructuredPostal.CONTENT_ITEM_TYPE -> if (!data1.isNullOrBlank()) b.addresses += data1
+                    Note.CONTENT_ITEM_TYPE -> b.note = data1
+                    Event.CONTENT_ITEM_TYPE -> if (c.getInt(4) == Event.TYPE_BIRTHDAY) b.birthday = data1
                 }
             }
         }
