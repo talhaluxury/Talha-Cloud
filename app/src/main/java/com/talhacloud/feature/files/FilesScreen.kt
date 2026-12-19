@@ -63,9 +63,9 @@ import com.talhacloud.core.designsystem.TextPrimary
 import com.talhacloud.core.designsystem.TextSecondary
 
 @Composable
-fun FilesRoute(viewModel: FilesViewModel = hiltViewModel()) {
+fun FilesRoute(onOpenMyDrive: () -> Unit = {}, viewModel: FilesViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    FilesScreen(state, viewModel::onQueryChanged, viewModel::onCategorySelected)
+    FilesScreen(state, viewModel::onQueryChanged, viewModel::onCategorySelected, onOpenMyDrive)
 }
 
 @Composable
@@ -73,10 +73,16 @@ internal fun FilesScreen(
     state: FilesUiState,
     onQueryChanged: (String) -> Unit,
     onCategorySelected: (FilesCategory) -> Unit,
+    onOpenMyDrive: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp).testTag("files_screen")) {
         ScreenTitle(stringResource(R.string.files_title))
         ConnectionStatus(state)
+        Spacer(Modifier.height(Spacing.md))
+        GlassCard(Modifier.fillMaxWidth().testTag("open_my_drive"), onClick = onOpenMyDrive) {
+            Text(stringResource(R.string.md_open_card_title), style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+            Text(stringResource(R.string.md_open_card_desc), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+        }
         Spacer(Modifier.height(Spacing.md))
         SearchField(state.query, onQueryChanged)
         Spacer(Modifier.height(16.dp))

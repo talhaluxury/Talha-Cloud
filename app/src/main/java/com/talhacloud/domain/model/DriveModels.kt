@@ -6,6 +6,9 @@ const val BACKUP_FOLDER_NAME = "Talha Cloud Backups"
 /** The minimum Drive scope: per-file access to files this app creates. */
 const val DRIVE_FILE_SCOPE = "https://www.googleapis.com/auth/drive.file"
 
+/** Restricted scope. Used only by My Google Drive, never by backups, and only after the user taps Allow. */
+const val DRIVE_READONLY_SCOPE = "https://www.googleapis.com/auth/drive.readonly"
+
 /** Account details as reported by Google. Never contains tokens. Fields are null when Google did not provide them. */
 data class DriveAccount(val email: String?, val displayName: String?)
 

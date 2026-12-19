@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">My Google Drive</string>
+    <string name="md_open_card_title">My Google Drive</string>
+    <string name="md_open_card_desc">Browse, preview and download files already in your Drive. Separate from your Talha Cloud backups.</string>
+    <string name="md_allow_title">Allow read-only access to your Drive</string>
+    <string name="md_allow_body">To show your existing files, Talha Cloud needs Google\'s read-only Drive permission. It can list, open and download your files. It can never change, upload or delete anything in your Drive.</string>
+    <string name="md_allow_separate">This is separate from backups, which only use the Talha Cloud Backups folder. You can turn it off here at any time, or remove access in your Google Account settings. Google will show its own consent screen.</string>
+    <string name="md_allow_button">Allow read-only access</string>
+    <string name="md_account">Signed in as %1$s</string>
+    <string name="md_search_hint">Search your Drive by name</string>
+    <string name="md_search_results">Search results from your whole Drive</string>
+    <string name="md_root">My Drive</string>
+    <string name="md_sort_name">Name</string>
+    <string name="md_sort_modified">Modified</string>
+    <string name="md_sort_size">Size</string>
+    <string name="md_kind_folder">Folder</string>
+    <string name="md_kind_image">Image</string>
+    <string name="md_kind_pdf">PDF</string>
+    <string name="md_kind_video">Video</string>
+    <string name="md_kind_audio">Audio</string>
+    <string name="md_kind_doc">Google Doc</string>
+    <string name="md_kind_sheet">Google Sheet</string>
+    <string name="md_kind_slides">Google Slides</string>
+    <string name="md_kind_file">File</string>
+    <string name="md_empty_folder">This folder is empty.</string>
+    <string name="md_no_results">No files match your search.</string>
+    <string name="md_retry">Retry</string>
+    <string name="md_download">Download</string>
+    <string name="md_downloading">Downloading %1$s</string>
+    <string name="md_close_preview">Close preview</string>
+    <string name="md_preview_failed">This file could not be previewed. You can still download it.</string>
+    <string name="md_turn_off">Turn off My Google Drive on this phone</string>
+    <string name="md_msg_downloaded">Saved to your phone.</string>
+    <string name="md_msg_no_preview">No preview for this file type. Use Download to save it.</string>
+    <string name="md_msg_cancelled">Access was not granted.</string>
+    <string name="md_msg_denied">Google did not grant read-only access.</string>
+    <string name="md_msg_auth_failed">Could not reach Google to authorize. Try again.</string>
+    <string name="md_err_not_authorized">Allow read-only access to see your Drive files.</string>
+    <string name="md_err_auth_expired">Your Google session expired. Authorize again to continue.</string>
+    <string name="md_err_no_internet">No internet connection.</string>
+    <string name="md_err_not_found">That file or folder no longer exists.</string>
+    <string name="md_err_not_downloadable">This file cannot be downloaded.</string>
+    <string name="md_err_too_large">This file is too large for preview. You can download it instead.</string>
+    <string name="md_err_server">Google Drive had a temporary problem. Try again.</string>
+    <string name="md_err_unknown">Something went wrong. Try again.</string>
+</resources>

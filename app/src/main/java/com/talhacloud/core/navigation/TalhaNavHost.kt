@@ -35,6 +35,7 @@ import com.talhacloud.feature.backup.FailedBackupsRoute
 import com.talhacloud.feature.backup.FileSelectionRoute
 import com.talhacloud.feature.dashboard.DashboardRoute
 import com.talhacloud.feature.files.FilesRoute
+import com.talhacloud.feature.mydrive.MyDriveRoute
 import com.talhacloud.feature.settings.SettingsRoute
 
 /** Switches tabs with proper back-stack handling: single top, state saved and restored. */
@@ -79,7 +80,8 @@ fun TalhaNavHost(navController: NavHostController, modifier: Modifier = Modifier
         composable(BackupRoutes.PROGRESS) { BackupProgressRoute(onBack = { navController.popBackStack() }) }
         composable(BackupRoutes.HISTORY) { BackupHistoryRoute(onBack = { navController.popBackStack() }) }
         composable(BackupRoutes.FAILED) { FailedBackupsRoute(onBack = { navController.popBackStack() }) }
-        composable(TopLevelDestination.Files.route) { FilesRoute() }
+        composable(TopLevelDestination.Files.route) { FilesRoute(onOpenMyDrive = { navController.navigate(MyDriveRoutes.ROOT) }) }
+        composable(MyDriveRoutes.ROOT) { MyDriveRoute(onBack = { navController.popBackStack() }) }
         composable(TopLevelDestination.Settings.route) { SettingsRoute() }
     }
 }

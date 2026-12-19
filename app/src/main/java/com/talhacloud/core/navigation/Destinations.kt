@@ -37,3 +37,8 @@ object BackupRoutes {
     const val FAILED = "backup/failed"
     fun files(category: String) = "backup/files/$category"
 }
+
+/** My Google Drive. Starts with "files/" so the Files tab stays highlighted. */
+object MyDriveRoutes {
+    const val ROOT = "files/mydrive"
+}
